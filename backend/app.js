@@ -3,6 +3,20 @@ var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 
+// Connexion à la base de données
+const sequelize = require('./db/sequelize');
+
+const testConnexion = async () => {
+  try {
+    await sequelize.authenticate();
+    console.log('Connexion à la base de données réussie');
+  } catch (error) {
+    console.error('Erreur de connexion à la base de données :', error.message);
+  }
+};
+
+testConnexion();
+
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
 
