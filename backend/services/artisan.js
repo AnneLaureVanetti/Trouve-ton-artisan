@@ -15,3 +15,17 @@ exports.getTop = async () => {
     limit: 3
   });
 };
+
+// Récupère les artisans d'une catégorie, triés par nom
+exports.getByCategorie = async (idCategorie) => {
+  return await Artisan.findAll({
+    attributes: ['id_artisan', 'nom_artisan', 'note', 'ville'],
+    include: [{
+      model: Specialite,
+      as: 'specialite',
+      attributes: ['nom_specialite'],
+      where: { id_categorie: idCategorie }
+    }],
+    order: [['nom_artisan', 'ASC']]
+  });
+};
