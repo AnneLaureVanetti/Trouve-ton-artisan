@@ -2,6 +2,7 @@ var express = require('express');
 var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
+const verifierCleApi = require('./middlewares/apiKey');
 
 // Connexion à la base de données
 const sequelize = require('./db/sequelize');
@@ -31,8 +32,11 @@ app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/', indexRouter);
+// Toutes les routes /api nécessitent la clé d'API
+app.use('/api', verifierCleApi);
 app.use('/api/categories', categorieRouter);
 app.use('/api/artisans', artisanRouter);
 app.use('/users', usersRouter);
+
 
 module.exports = app;
