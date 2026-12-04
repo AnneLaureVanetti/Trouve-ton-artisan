@@ -1,5 +1,5 @@
 // Connexion à la base de données MySQL avec Sequelize
-const { Sequelize } = require('sequelize');
+const { Sequelize, DECIMAL } = require('sequelize');
 
 // Les informations de connexion viennent des variables d'environnement (.env.dev)
 const sequelize = new Sequelize(
@@ -10,6 +10,9 @@ const sequelize = new Sequelize(
     host: process.env.DB_HOST,
     port: process.env.DB_PORT,
     dialect: 'mysql',
+    dialectOptions: {
+    decimalNumbers:true 
+    },
     logging: false
   }
 );

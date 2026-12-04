@@ -19,6 +19,7 @@ testConnexion();
 
 var indexRouter = require('./routes/index');
 const categorieRouter = require('./routes/categorie');
+const artisanRouter = require('./routes/artisan');
 var usersRouter = require('./routes/users');
 
 var app = express();
@@ -31,6 +32,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/', indexRouter);
 app.use('/api/categories', categorieRouter);
+app.use('/api/artisans', artisanRouter);
 app.use('/users', usersRouter);
 
 module.exports = app;
