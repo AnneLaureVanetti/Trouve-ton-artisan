@@ -6,6 +6,7 @@ const verifierCleApi = require('./middlewares/apiKey');
 const cors = require('cors');
 // Connexion à la base de données
 const sequelize = require('./db/sequelize');
+const helmet = require('helmet');
 
 const testConnexion = async () => {
   try {
@@ -25,6 +26,8 @@ var usersRouter = require('./routes/users');
 
 var app = express();
 
+// Helmet : ajoute des en-têtes HTTP de sécurité à toutes les réponses
+app.use(helmet());
 app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
