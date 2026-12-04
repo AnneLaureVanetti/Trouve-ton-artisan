@@ -12,4 +12,7 @@ router.get('/categorie/:id', artisanController.getByCategorie);
 // GET /api/artisans/recherche : recherche d'artisans par nom
 router.get('/recherche', artisanController.search);
 
+// GET /api/artisans/:id : fiche complète d'un artisan
+router.get('/:id', artisanController.getById);
+
 module.exports = router;

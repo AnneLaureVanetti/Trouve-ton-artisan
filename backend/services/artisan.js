@@ -38,3 +38,11 @@ exports.search = async (texte) => {
     order: [['nom_artisan', 'ASC']]
   });
 };
+
+// Récupère la fiche complète d'un artisan grâce à son identifiant
+exports.getById = async (idArtisan) => {
+  return await Artisan.findByPk(idArtisan, {
+    attributes: [...attributsCarte, 'a_propos', 'site_web'],
+    include: [includeSpecialite]
+  });
+};
