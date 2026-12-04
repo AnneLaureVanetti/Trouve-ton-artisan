@@ -29,6 +29,7 @@ const Artisan = sequelize.define(
     email: {
       type: DataTypes.STRING(255),
       allowNull: false,
+      unique: true,
     },
     site_web: {
       type: DataTypes.STRING(255),
