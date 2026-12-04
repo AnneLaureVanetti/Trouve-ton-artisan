@@ -3,7 +3,7 @@ var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 const verifierCleApi = require('./middlewares/apiKey');
-
+const cors = require('cors');
 // Connexion à la base de données
 const sequelize = require('./db/sequelize');
 
@@ -32,11 +32,18 @@ app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/', indexRouter);
+// CORS : seul le front de l'application peut appeler l'API depuis un navigateur
+app.use(cors({
+  origin: process.env.FRONT_URL,
+  methods: ['GET', 'POST'],
+  allowedHeaders: ['Content-Type', 'x-api-key']
+}));
 // Toutes les routes /api nécessitent la clé d'API
 app.use('/api', verifierCleApi);
 app.use('/api/categories', categorieRouter);
 app.use('/api/artisans', artisanRouter);
 app.use('/users', usersRouter);
+
 
 
 module.exports = app;
