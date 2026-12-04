@@ -1,16 +1,17 @@
 // Service des artisans : les requêtes à la base de données
 const { Artisan, Specialite } = require('../models');
+const { Op } = require('sequelize');
+
+// Informations affichées sur une carte d'artisan (jamais l'e-mail)
+const attributsCarte = ['id_artisan', 'nom_artisan', 'note', 'ville'];
+const includeSpecialite = { model: Specialite, as: 'specialite', attributes: ['nom_specialite'] };
 
 // Récupère les artisans du mois (top = true), avec le nom de leur spécialité
 exports.getTop = async () => {
   return await Artisan.findAll({
     where: { top: true },
-    attributes: ['id_artisan', 'nom_artisan', 'note', 'ville'],
-    include: [{
-      model: Specialite,
-      as: 'specialite',
-      attributes: ['nom_specialite']
-    }],
+    attributes: attributsCarte,
+    include: [includeSpecialite],
     order: [['note', 'DESC']],
     limit: 3
   });
@@ -19,13 +20,21 @@ exports.getTop = async () => {
 // Récupère les artisans d'une catégorie, triés par nom
 exports.getByCategorie = async (idCategorie) => {
   return await Artisan.findAll({
-    attributes: ['id_artisan', 'nom_artisan', 'note', 'ville'],
+    attributes: attributsCarte,
     include: [{
-      model: Specialite,
-      as: 'specialite',
-      attributes: ['nom_specialite'],
+      ...includeSpecialite,
       where: { id_categorie: idCategorie }
     }],
+    order: [['nom_artisan', 'ASC']]
+  });
+};
+
+// Recherche les artisans dont le nom contient le texte saisi
+exports.search = async (texte) => {
+  return await Artisan.findAll({
+    where: { nom_artisan: { [Op.like]: `%${texte}%` } },
+    attributes: attributsCarte,
+    include: [includeSpecialite],
     order: [['nom_artisan', 'ASC']]
   });
 };

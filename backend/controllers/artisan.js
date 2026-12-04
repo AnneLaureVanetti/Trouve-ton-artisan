@@ -28,3 +28,21 @@ exports.getByCategorie = async (req, res) => {
     return res.status(500).json({ message: 'Erreur lors de la récupération des artisans de la catégorie.' });
   }
 };
+
+// GET /api/artisans/recherche?nom=... : recherche d'artisans par nom
+exports.search = async (req, res) => {
+  const texte = req.query.nom;
+
+  // Validation : un texte non vide, de 100 caractères maximum
+  if (typeof texte !== 'string' || texte.trim().length === 0 || texte.trim().length > 100) {
+    return res.status(400).json({ message: 'Le texte de recherche est invalide.' });
+  }
+
+  try {
+    const artisans = await artisanService.search(texte.trim());
+    return res.status(200).json(artisans);
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ message: 'Erreur lors de la recherche des artisans.' });
+  }
+};
