@@ -46,3 +46,11 @@ exports.getById = async (idArtisan) => {
     include: [includeSpecialite]
   });
 };
+
+// Récupère le nom et l'e-mail d'un artisan, uniquement pour l'envoi du message de contact
+// (cet e-mail n'est jamais renvoyé au front)
+exports.getContactById = async (idArtisan) => {
+  return await Artisan.findByPk(idArtisan, {
+    attributes: ['nom_artisan', 'email']
+  });
+};

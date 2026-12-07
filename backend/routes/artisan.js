@@ -15,4 +15,7 @@ router.get('/recherche', artisanController.search);
 // GET /api/artisans/:id : fiche complète d'un artisan
 router.get('/:id', artisanController.getById);
 
+// POST /api/artisans/:id/contact : envoi d'un message à un artisan
+router.post('/:id/contact', artisanController.contact);
+
 module.exports = router;
