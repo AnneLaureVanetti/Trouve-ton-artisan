@@ -12,6 +12,7 @@
     "debug": "~2.6.9",
     "env-cmd": "^11.0.0",
     "express": "^4.22.3",
+    "express-rate-limit": "^8.7.5",
     "helmet": "^8.3.0",
     "morgan": "^1.12.1",
     "mysql2": "^3.26.1",
