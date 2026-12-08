@@ -24,7 +24,7 @@ CREATE TABLE IF NOT EXISTS `artisan`(
      `note` DECIMAL (2,1) NOT NULL,
      `ville` VARCHAR(100) NOT NULL,
      `a_propos` TEXT NOT NULL,
-     `email` VARCHAR(255) NOT NULL,
+     `email` VARCHAR(255) NOT NULL UNIQUE,
      `site_web` VARCHAR(255),
      `top` BOOLEAN NOT NULL DEFAULT FALSE,
      `id_specialite` INT NOT NULL,
