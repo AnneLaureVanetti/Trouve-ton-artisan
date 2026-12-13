@@ -1,2 +1,9 @@
+// Police
+@import "fonts";
+// Variables de la charte (avant Bootstrap pour le personnaliser)
+@import "variables";
 // Import de tout Bootstrap
 @import "bootstrap/scss/bootstrap";
+// Styles du site
+@import "header";
+
