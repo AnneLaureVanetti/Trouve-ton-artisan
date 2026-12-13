@@ -39,3 +39,27 @@
     }
   }
 }
+
+.recherche {
+  width: 100%;
+  max-width: 360px;
+
+  .form-control {
+    min-height: 44px;
+    border: 1px solid $bleu;
+    border-radius: 50rem;
+    background-color: $bleu-clair;
+    color: $gris-fonce;
+    padding: 0.5rem 1.25rem;
+
+    &::placeholder {
+      color: $bleu-fonce;
+    }
+
+    &:focus {
+    box-shadow: none;
+    outline: 3px solid $bleu;
+    
+    }
+  }
+}
