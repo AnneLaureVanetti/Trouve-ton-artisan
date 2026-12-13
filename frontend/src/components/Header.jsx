@@ -28,6 +28,7 @@ function Header() {
     placeholder="Rechercher un artisan"
   />
 </form>
+
       </div>
     </header>
   )
