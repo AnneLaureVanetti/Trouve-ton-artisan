@@ -2,3 +2,40 @@
   height: 56px;
   width: auto;
 }
+
+.menu {
+  display: flex;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    border-radius: 50rem;
+    color: $gris-fonce;
+    font-weight: 500;
+    text-decoration: none;
+
+    // Survol
+    &:hover {
+      background-color: $bleu-clair;
+      color: $bleu-fonce;
+    }
+
+    // Page active (classe ajoutée par NavLink)
+    &.active {
+      background-color: $bleu-fonce;
+      color: #fff;
+    }
+
+    // Focus clavier
+    &:focus-visible {
+      outline: 3px solid $bleu;
+      outline-offset: 2px;
+    }
+  }
+}

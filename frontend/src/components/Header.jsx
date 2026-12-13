@@ -1,12 +1,23 @@
-import { Link } from 'react-router'
+import { Link, NavLink } from 'react-router'
 import logo from '../assets/logo.png'
 
 function Header() {
   return (
-    <header>
-         <Link to="/">
-     <img src={logo} alt="Trouve ton artisan - Accueil" className='logo'/>
-      </Link>
+    <header className="header">
+      <div className="container d-flex align-items-center justify-content-between py-3">
+        <Link to="/">
+          <img src={logo} alt="Trouve ton artisan - Accueil" className="logo" />
+        </Link>
+
+        <nav aria-label="Catégories d'artisans">
+          <ul className="menu">
+            <li><NavLink to="/categorie/1">Bâtiment</NavLink></li>
+            <li><NavLink to="/categorie/2">Services</NavLink></li>
+            <li><NavLink to="/categorie/3">Fabrication</NavLink></li>
+            <li><NavLink to="/categorie/4">Alimentation</NavLink></li>
+          </ul>
+        </nav>
+      </div>
     </header>
   )
 }
