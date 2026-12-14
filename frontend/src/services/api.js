@@ -26,3 +26,8 @@ export function getCategories() {
 export function getTopArtisans() {
   return get('/artisans/top')
 }
+
+// Les artisans d'une catégorie (page liste)
+export function getArtisansParCategorie(id) {
+  return get('/artisans/categorie/' + id)
+}
