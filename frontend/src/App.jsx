@@ -6,6 +6,7 @@ import PageLegale from './pages/PageLegale'
 import Page404 from './pages/Page404'
 import Header from './components/Header'
 import Footer from './components/Footer'
+import Recherche from './pages/Recherche'
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
       <Route path="/donnees-personnelles" element={<PageLegale />} />
       <Route path="/accessibilite" element={<PageLegale />} />
       <Route path="/cookies" element={<PageLegale />} />
+      <Route path="/recherche" element={<Recherche />} />
       <Route path="*" element={<Page404 />} />
     </Routes>
     <Footer />

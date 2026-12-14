@@ -43,6 +43,7 @@
 .recherche {
   order: 1;
   width: 100%;
+  position: relative;
 
   @include media-breakpoint-up(md) {
     width: auto;
@@ -50,13 +51,36 @@
     max-width: 360px;
   }
 
+    .btn-recherche {
+    position: absolute;
+    top: 50%;
+    right: 0.25rem;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 50rem;
+    background-color: transparent;
+    color: $bleu-fonce;
+
+    &:hover {
+      background-color: #fff;
+    }
+
+    &:focus-visible {
+      outline: 3px solid $bleu-fonce;
+    }
+  }
   .form-control {
     min-height: 44px;
     border: 1px solid $bleu;
     border-radius: 50rem;
     background-color: $bleu-clair;
     color: $gris-fonce;
-    padding: 0.5rem 1.25rem;
+    padding: 0.5rem 3rem 0.5rem 1.25rem;
 
     &::placeholder {
       color: $bleu-fonce;
