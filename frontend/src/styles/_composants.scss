@@ -1,0 +1,13 @@
+// Composant Etoiles
+.etoiles {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.etoiles-icones {
+  display: inline-flex;
+  gap: 0.125rem;
+  color: #f5b301;
+}

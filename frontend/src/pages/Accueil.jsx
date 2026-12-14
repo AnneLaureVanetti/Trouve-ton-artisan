@@ -1,4 +1,17 @@
+import { useEffect, useState } from 'react'
+import { getTopArtisans } from '../services/api'
+import Etoiles from '../components/Etoiles'
+
 function Accueil() {
+const [artisans, setArtisans] = useState([])
+const [erreur, setErreur] = useState('')
+
+useEffect(() => {
+  getTopArtisans()
+    .then((donnees) => setArtisans(donnees))
+    .catch(() => setErreur('Les artisans du mois sont momentanément indisponibles.'))
+}, [])
+  
   return (
     <main>
       <section className="etapes">
@@ -33,6 +46,21 @@ function Accueil() {
           </ol>
         </div>
       </section>
+      <section className="artisans-mois">
+  <div className="container">
+    <h2 className="artisans-mois-titre">Les trois artisans du mois</h2>
+
+    {erreur && <p className="text-danger">{erreur}</p>}
+
+    <ul>
+      {artisans.map((artisan) => (
+        <li key={artisan.id_artisan}>{artisan.nom_artisan} 
+          <Etoiles note={artisan.note} />
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
     </main>
   )
 }

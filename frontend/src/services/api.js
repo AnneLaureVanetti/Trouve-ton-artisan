@@ -21,3 +21,8 @@ async function get(chemin) {
 export function getCategories() {
   return get('/categories')
 }
+
+// Les 3 artisans du mois (page d'accueil)
+export function getTopArtisans() {
+  return get('/artisans/top')
+}
