@@ -1,0 +1,23 @@
+// Adresse et clé de l'API, lues dans le fichier .env
+const API_URL = import.meta.env.VITE_API_URL
+const API_KEY = import.meta.env.VITE_API_KEY
+
+// Fonction commune pour toutes les requêtes GET
+async function get(chemin) {
+  const reponse = await fetch(`${API_URL}${chemin}`, {
+    headers: { 'x-api-key': API_KEY },
+  })
+
+  const donnees = await reponse.json()
+
+  if (!reponse.ok) {
+    throw new Error(donnees.message)
+  }
+
+  return donnees
+}
+
+// Liste des catégories (menu du header)
+export function getCategories() {
+  return get('/categories')
+}
