@@ -11,6 +11,17 @@ useEffect(() => {
     .then((donnees) => setArtisans(donnees))
     .catch(() => setErreur('Les artisans du mois sont momentanément indisponibles.'))
 }, [])
+
+// Titre et description de la page (SEO)
+useEffect(() => {
+  document.title = 'Accueil | Trouve ton artisan'
+
+  const description = document.querySelector('meta[name="description"]')
+  description.setAttribute(
+    'content',
+    "Trouvez un artisan qualifié en Auvergne-Rhône-Alpes : bâtiment, services, fabrication et alimentation. Contactez-le directement en ligne."
+  )
+}, [])
   
   return (
     <main>
