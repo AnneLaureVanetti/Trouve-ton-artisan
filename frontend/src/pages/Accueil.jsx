@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { getTopArtisans } from '../services/api'
-import Etoiles from '../components/Etoiles'
+import CarteArtisan from '../components/CarteArtisan'
 
 function Accueil() {
 const [artisans, setArtisans] = useState([])
@@ -52,13 +52,13 @@ useEffect(() => {
 
     {erreur && <p className="text-danger">{erreur}</p>}
 
-    <ul>
-      {artisans.map((artisan) => (
-        <li key={artisan.id_artisan}>{artisan.nom_artisan} 
-          <Etoiles note={artisan.note} />
-        </li>
-      ))}
-    </ul>
+    <ul className="row g-4 list-unstyled mb-0">
+  {artisans.map((artisan) => (
+    <li key={artisan.id_artisan} className="col-12 col-md-6 col-xl-4">
+      <CarteArtisan artisan={artisan} />
+    </li>
+  ))}
+</ul>
   </div>
 </section>
     </main>
