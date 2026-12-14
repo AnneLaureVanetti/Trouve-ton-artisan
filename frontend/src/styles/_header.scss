@@ -41,8 +41,14 @@
 }
 
 .recherche {
+  order: 1;
   width: 100%;
-  max-width: 360px;
+
+  @include media-breakpoint-up(md) {
+    width: auto;
+    flex: 1;
+    max-width: 360px;
+  }
 
   .form-control {
     min-height: 44px;
@@ -66,4 +72,24 @@
 
 .header {
   border-bottom: 1px solid $bleu;
+}
+
+// Menu caché par défaut sur mobile et tablette
+.navigation {
+  display: none;
+
+  &.ouverte {
+    display: block;
+  }
+
+  // À partir de 1200 px : toujours visible
+  @include media-breakpoint-up(xl) {
+    display: block;
+  }
+}
+
+.btn-menu {
+  @include media-breakpoint-up(md) {
+    order: 2;
+  }
 }

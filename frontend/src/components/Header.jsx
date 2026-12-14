@@ -7,6 +7,7 @@ function Header() {
   // NOUVEAU : la mémoire du composant
   const [categories, setCategories] = useState([])
   const [erreur, setErreur] = useState('')
+  const [menuOuvert, setMenuOuvert] = useState(false)
 
   // NOUVEAU : appel à l'API au premier affichage
   useEffect(() => {
@@ -15,15 +16,34 @@ function Header() {
       .catch(() => setErreur('Le menu est momentanément indisponible.'))
   }, [])
 
+  let classeNavigation
+if (menuOuvert) {
+  classeNavigation = 'navigation ouverte'
+} else {
+  classeNavigation = 'navigation'
+}
+
   return (
     <header className="header">
-      <div className="container d-flex align-items-center justify-content-between py-3">
+      <div className="container d-flex flex-wrap align-items-center justify-content-between gap-3. py-3">
         <Link to="/">
           <img src={logo} alt="Trouve ton artisan - Accueil" className="logo" />
         </Link>
 
-        <nav aria-label="Catégories d'artisans">
-          {/* NOUVEAU : les liens sont fabriqués à partir des données de l'API */}
+        <button
+          type="button"
+          className="btn-menu d-xl-none"
+          aria-expanded={menuOuvert}
+          aria-controls="menu-principal"
+          onClick={() => setMenuOuvert(!menuOuvert)}
+        >
+          Menu
+        </button>
+
+        <nav id="menu-principal" 
+             className={classeNavigation}
+             aria-label="Catégories d'artisans">
+          {/* les liens sont fabriqués à partir des données de l'API */}
           <ul className="menu">
             {categories.map((categorie) => (
               <li key={categorie.id_categorie}>
