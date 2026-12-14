@@ -1,0 +1,90 @@
+.footer {
+  background-color: $bleu-fonce;
+  color: #fff;
+
+  a {
+    color: #fff;
+
+    &:hover {
+      text-decoration: none;
+    }
+
+    &:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 2px;
+    }
+  }
+}
+
+// Logo dans un cadre blanc arrondi
+.footer-logo {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: 50rem;
+  background-color: #fff;
+
+  img {
+    display: block;
+    height: 48px;
+    width: auto;
+  }
+}
+
+.footer-titre {
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.footer-liens {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.footer address {
+  margin: 0;
+  font-style: normal;
+  line-height: 1.75;
+}
+
+.footer-copyright {
+  margin: 2rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  font-size: 0.875rem;
+  text-align: right;
+}
+
+.footer-reseaux {
+  display: flex;
+  gap: 0 rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  
+
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50rem;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+  }
+}
