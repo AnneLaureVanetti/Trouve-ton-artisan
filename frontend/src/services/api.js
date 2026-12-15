@@ -36,3 +36,8 @@ export function getArtisansParCategorie(id) {
 export function rechercherArtisans(nom) {
   return get('/artisans/recherche?nom=' + encodeURIComponent(nom))
 }
+
+// Le détail d'un artisan (fiche artisan)
+export function getArtisan(id) {
+  return get('/artisans/' + id)
+}
