@@ -31,3 +31,8 @@ export function getTopArtisans() {
 export function getArtisansParCategorie(id) {
   return get('/artisans/categorie/' + id)
 }
+
+// Recherche d'artisans par nom (barre de recherche du header)
+export function rechercherArtisans(nom) {
+  return get('/artisans/recherche?nom=' + encodeURIComponent(nom))
+}
