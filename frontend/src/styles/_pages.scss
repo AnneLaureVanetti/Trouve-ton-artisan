@@ -1,0 +1,42 @@
+// Titre des pages simples, aligné à gauche comme les autres pages
+.page-titre {
+  margin-bottom: 2rem;
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+// Bloc centré : message, illustration et bouton
+.page-message {
+  max-width: 40rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.page-message-image {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  margin: 2rem auto;
+}
+
+.page-message-titre {
+  margin-bottom: 0.75rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.btn-retour {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 1rem;
+  padding: 0.5rem 2rem;
+  border-radius: 50rem;
+  font-weight: 500;
+
+  &:focus-visible {
+    outline: 3px solid $bleu-fonce;
+    outline-offset: 2px;
+  }
+}

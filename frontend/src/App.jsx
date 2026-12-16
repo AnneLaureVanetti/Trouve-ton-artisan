@@ -16,10 +16,10 @@ function App() {
       <Route path="/" element={<Accueil />} />
       <Route path="/categorie/:id" element={<ListeArtisans />} />
       <Route path="/artisan/:id" element={<FicheArtisan />} />
-      <Route path="/mentions-legales" element={<PageLegale />} />
-      <Route path="/donnees-personnelles" element={<PageLegale />} />
-      <Route path="/accessibilite" element={<PageLegale />} />
-      <Route path="/cookies" element={<PageLegale />} />
+      <Route path="/mentions-legales" element={<PageLegale titre="Mentions légales" />} />
+      <Route path="/donnees-personnelles" element={<PageLegale titre="Données personnelles" />} />
+      <Route path="/accessibilite" element={<PageLegale titre="Accessibilité" />} />
+      <Route path="/cookies" element={<PageLegale titre="Cookies" />} />
       <Route path="/recherche" element={<Recherche />} />
       <Route path="*" element={<Page404 />} />
     </Routes>
