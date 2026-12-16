@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
-import { useParams } from 'react-router'
 import Etoiles from '../components/Etoiles'
 import { getArtisan } from '../services/api'
+import { Link, useParams } from 'react-router'
+import FormulaireContact from '../components/FormulaireContact'
 
 function FicheArtisan() {
   const parametres = useParams()
@@ -41,21 +42,64 @@ function FicheArtisan() {
   }
 
   return (
-    <main className="container py-5">
-      <h1>{artisan.nom_artisan}</h1>
-      <Etoiles note={artisan.note} />
-      <p>{artisan.specialite.nom_specialite}</p>
-      <p>{artisan.ville}</p>
+    <main className="container py-4">
+      {/* Fil d'Ariane */}
+      <nav aria-label="Fil d'Ariane">
+        <ol className="breadcrumb">
+          <li className="breadcrumb-item">
+            <Link to="/">Accueil</Link>
+          </li>
+          <li className="breadcrumb-item">
+            <Link to={'/categorie/' + artisan.specialite.categorie.id_categorie}>
+              {artisan.specialite.categorie.nom_categorie}
+            </Link>
+          </li>
+          <li className="breadcrumb-item active" aria-current="page">
+            {artisan.nom_artisan}
+          </li>
+        </ol>
+      </nav>
 
-      <h2>À propos</h2>
-      <p>{artisan.a_propos}</p>
+      <div className="row g-5 mt-0">
+        {/* Colonne de gauche : présentation de l'artisan */}
+        <div className="col-12 col-lg-7">
+          <div className="row g-4">
+            <div className="col-12 col-md-5">
+              <div className="fiche-image"></div>
+            </div>
 
-      {artisan.site_web && (
-        <a href={artisan.site_web} target="_blank" rel="noopener noreferrer">
-          Visiter le site web
-          <span className="visually-hidden"> (nouvel onglet)</span>
-        </a>
-      )}
+            <div className="col-12 col-md-7">
+              <h1 className="fiche-nom">{artisan.nom_artisan}</h1>
+              <Etoiles note={artisan.note} />
+              <p className="fiche-info">{artisan.specialite.nom_specialite}</p>
+              <p className="fiche-info">{artisan.ville}</p>
+
+              {artisan.site_web && (
+                <p className="fiche-info">
+                  Site web :<br />
+                  <a href={artisan.site_web} target="_blank" rel="noopener noreferrer">
+                    {artisan.site_web.replace('https://', '')}
+                    <span className="visually-hidden"> (nouvel onglet)</span>
+                  </a>
+                </p>
+              )}
+            </div>
+          </div>
+
+          <section className="mt-5">
+            <h2 className="fiche-sous-titre">À propos</h2>
+            <p>{artisan.a_propos}</p>
+          </section>
+        </div>
+
+        {/* Colonne de droite : formulaire de contact */}
+        <div className="col-12 col-lg-5">
+          <section className="fiche-contact">
+            <h2 className="fiche-sous-titre">Formulaire de contact</h2>
+            <FormulaireContact idArtisan={artisan.id_artisan} />
+          </section>
+        </div>
+      </div>
     </main>
   )
 }
