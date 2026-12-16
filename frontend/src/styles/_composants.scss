@@ -1,0 +1,61 @@
+// Composant Etoiles
+.etoiles {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.etoiles-icones {
+  display: inline-flex;
+  gap: 0.125rem;
+  color: #f5b301;
+}
+
+// Composant CarteArtisan
+.carte-artisan {
+  height: 100%;
+  padding: 1.5rem;
+  border: 1px solid $bleu;
+  border-radius: 0.5rem;
+  background-color: rgba($bleu, 0.1);
+  transition: box-shadow 0.2s;
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  // Focus clavier : l'anneau entoure toute la carte
+  &:focus-within {
+    outline: 3px solid $bleu-fonce;
+    outline-offset: 2px;
+  }
+}
+
+.carte-artisan-infos {
+  flex: 1;
+}
+
+.carte-artisan-nom {
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.carte-artisan-info {
+  margin: 0.25rem 0 0;
+}
+
+.carte-artisan-lien {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  color: $bleu;
+  font-weight: 500;
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: none;
+  }
+}

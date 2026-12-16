@@ -1,5 +1,5 @@
 // Service des artisans : les requêtes à la base de données
-const { Artisan, Specialite } = require('../models');
+const { Artisan, Specialite, Categorie } = require('../models');
 const { Op } = require('sequelize');
 
 // Informations affichées sur une carte d'artisan (jamais l'e-mail)
@@ -43,7 +43,14 @@ exports.search = async (texte) => {
 exports.getById = async (idArtisan) => {
   return await Artisan.findByPk(idArtisan, {
     attributes: [...attributsCarte, 'a_propos', 'site_web'],
-    include: [includeSpecialite]
+    include: [{...includeSpecialite,
+     include: [
+          {
+            model: Categorie,
+            as: 'categorie',
+            attributes: ['id_categorie', 'nom_categorie']
+          }]
+        }]
   });
 };
 
