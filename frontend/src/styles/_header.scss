@@ -51,7 +51,7 @@
     max-width: 360px;
   }
 
-    .btn-recherche {
+  .btn-recherche {
     position: absolute;
     top: 50%;
     right: 0.25rem;
@@ -87,9 +87,8 @@
     }
 
     &:focus {
-    box-shadow: none;
-    outline: 3px solid $bleu;
-    
+      box-shadow: none;
+      outline: 3px solid $bleu;
     }
   }
 }

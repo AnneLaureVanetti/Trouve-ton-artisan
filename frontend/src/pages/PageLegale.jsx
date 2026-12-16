@@ -1,22 +1,22 @@
-import { useEffect } from 'react'
-import { Link } from 'react-router'
-import imageConstruction from '../assets/images/construction.svg'
+import { useEffect } from "react";
+import { Link } from "react-router";
+import imageConstruction from "../assets/images/construction.svg";
 
 function PageLegale(props) {
-  const titre = props.titre
+  const titre = props.titre;
 
   // Titre et description de la page (SEO)
   useEffect(() => {
-    document.title = titre + ' | Trouve ton artisan'
+    document.title = titre + " | Trouve ton artisan";
 
-    const description = document.querySelector('meta[name="description"]')
+    const description = document.querySelector('meta[name="description"]');
     description.setAttribute(
-      'content',
-      titre + ' du site Trouve ton artisan. Page en cours de rédaction.'
-    )
-  }, [titre])
+      "content",
+      titre + " du site Trouve ton artisan. Page en cours de rédaction.",
+    );
+  }, [titre]);
 
-    return (
+  return (
     <main className="container py-5">
       <h1 className="page-titre">{titre}</h1>
 
@@ -29,7 +29,7 @@ function PageLegale(props) {
         </Link>
       </div>
     </main>
-  )
+  );
 }
 
-export default PageLegale
+export default PageLegale;

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"; // NOUVEAU
-import { Link, NavLink, useNavigate} from "react-router";
+import { Link, NavLink, useNavigate } from "react-router";
 import { getCategories } from "../services/api"; // NOUVEAU
 import logo from "../assets/logo.png";
 
@@ -8,8 +8,8 @@ function Header() {
   const [categories, setCategories] = useState([]);
   const [erreur, setErreur] = useState("");
   const [menuOuvert, setMenuOuvert] = useState(false);
-  const [texteRecherche, setTexteRecherche] = useState('')
-  const navigate = useNavigate()
+  const [texteRecherche, setTexteRecherche] = useState("");
+  const navigate = useNavigate();
 
   // appel à l'API au premier affichage
   useEffect(() => {
@@ -22,16 +22,16 @@ function Header() {
   }
 
   function lancerRecherche(event) {
-  event.preventDefault()
+    event.preventDefault();
 
-  const texte = texteRecherche.trim()
+    const texte = texteRecherche.trim();
 
-  if (texte === '') {
-    return
+    if (texte === "") {
+      return;
+    }
+
+    navigate("/recherche?nom=" + encodeURIComponent(texte));
   }
-
-  navigate('/recherche?nom=' + encodeURIComponent(texte))
-}
 
   let classeNavigation;
   if (menuOuvert) {
@@ -117,23 +117,30 @@ function Header() {
           <label htmlFor="recherche" className="visually-hidden">
             Rechercher un artisan
           </label>
-            <input
-              type="search"
-              id="recherche"
-              className="form-control"
-              placeholder="Rechercher un artisan"
-              maxLength={100}
-              value={texteRecherche}
-              onChange={(event) => setTexteRecherche(event.target.value)}
-            />
-            <button type="submit" className="btn-recherche">
-  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" className="bi bi-search" viewBox="0 0 16 16" aria-hidden="true">
-  <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
-</svg>
-  <span className="visually-hidden">Lancer la recherche</span>
-</button>
+          <input
+            type="search"
+            id="recherche"
+            className="form-control"
+            placeholder="Rechercher un artisan"
+            maxLength={100}
+            value={texteRecherche}
+            onChange={(event) => setTexteRecherche(event.target.value)}
+          />
+          <button type="submit" className="btn-recherche">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              fill="currentColor"
+              className="bi bi-search"
+              viewBox="0 0 16 16"
+              aria-hidden="true"
+            >
+              <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
+            </svg>
+            <span className="visually-hidden">Lancer la recherche</span>
+          </button>
         </form>
-        
       </div>
     </header>
   );

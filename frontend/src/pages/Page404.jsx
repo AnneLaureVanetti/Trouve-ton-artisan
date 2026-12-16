@@ -1,18 +1,18 @@
-import { useEffect } from 'react'
-import { Link } from 'react-router'
-import image404 from '../assets/images/page-404.svg'
+import { useEffect } from "react";
+import { Link } from "react-router";
+import image404 from "../assets/images/page-404.svg";
 
 function Page404() {
   // Titre et description de la page (SEO)
   useEffect(() => {
-    document.title = 'Page introuvable | Trouve ton artisan'
+    document.title = "Page introuvable | Trouve ton artisan";
 
-    const description = document.querySelector('meta[name="description"]')
+    const description = document.querySelector('meta[name="description"]');
     description.setAttribute(
-      'content',
-      "La page demandée n'existe pas ou a été déplacée."
-    )
-  }, [])
+      "content",
+      "La page demandée n'existe pas ou a été déplacée.",
+    );
+  }, []);
 
   return (
     <main className="container py-5">
@@ -24,7 +24,7 @@ function Page404() {
         </Link>
       </div>
     </main>
-  )
+  );
 }
 
-export default Page404
+export default Page404;
