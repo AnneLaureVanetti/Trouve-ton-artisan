@@ -3,6 +3,10 @@ import Etoiles from '../components/Etoiles'
 import { getArtisan } from '../services/api'
 import { Link, useParams } from 'react-router'
 import FormulaireContact from '../components/FormulaireContact'
+import imageBatiment from '../assets/images/batiment.jpg'
+import imageServices from '../assets/images/services.jpg'
+import imageFabrication from '../assets/images/fabrication.jpg'
+import imageAlimentation from '../assets/images/alimentation.jpg'
 
 function FicheArtisan() {
   const parametres = useParams()
@@ -57,6 +61,18 @@ function FicheArtisan() {
       </main>
     )
   }
+    // Image selon la catégorie de l'artisan
+  // (ids de la base : 1 Bâtiment, 2 Services, 3 Fabrication, 4 Alimentation)
+  const idCategorie = artisan.specialite.categorie.id_categorie
+
+  let image = imageBatiment
+  if (idCategorie === 2) {
+    image = imageServices
+  } else if (idCategorie === 3) {
+    image = imageFabrication
+  } else if (idCategorie === 4) {
+    image = imageAlimentation
+  }
 
   return (
     <main className="container py-4">
@@ -82,7 +98,7 @@ function FicheArtisan() {
         <div className="col-12 col-lg-7">
           <div className="row g-4">
             <div className="col-12 col-md-5">
-              <div className="fiche-image"></div>
+             <img src={image} alt="" className="fiche-image" />
             </div>
 
             <div className="col-12 col-md-7">

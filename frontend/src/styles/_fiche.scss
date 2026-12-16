@@ -5,12 +5,13 @@
   font-size: 0.875rem;
 }
 
-// Image (en attendant les photos : un emplacement bleu clair)
+// Image de la fiche (illustration selon la catégorie)
 .fiche-image {
+  display: block;
   aspect-ratio: 1 / 1;
   width: 100%;
   border-radius: 0.5rem;
-  background-color: $bleu-clair;
+  object-fit: cover;
 }
 
 .fiche-nom {
