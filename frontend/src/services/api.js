@@ -41,3 +41,23 @@ export function rechercherArtisans(nom) {
 export function getArtisan(id) {
   return get('/artisans/' + id)
 }
+
+// Envoi du formulaire de contact à un artisan
+export async function envoyerContact(id, contact) {
+  const reponse = await fetch(API_URL + '/artisans/' + id + '/contact', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-api-key': API_KEY,
+    },
+    body: JSON.stringify(contact),
+  })
+
+  const donnees = await reponse.json()
+
+  if (!reponse.ok) {
+    throw new Error(donnees.message)
+  }
+
+  return donnees
+}
