@@ -21,6 +21,23 @@ function FicheArtisan() {
         setErreur(error.message)
       })
   }, [id])
+    // Titre et description de la page (SEO)
+  useEffect(() => {
+    const description = document.querySelector('meta[name="description"]')
+
+    if (artisan === null) {
+      document.title = 'Fiche artisan | Trouve ton artisan'
+      return
+    }
+
+    document.title = artisan.nom_artisan + ' | Trouve ton artisan'
+
+    description.setAttribute(
+      'content',
+      artisan.nom_artisan + ', ' + artisan.specialite.nom_specialite.toLowerCase() +
+        ' à ' + artisan.ville + '. Consultez sa fiche et contactez-le en ligne.'
+    )
+  }, [artisan])
 
   // Si l'artisan n'a pas pu être chargé
   if (erreur !== '') {
