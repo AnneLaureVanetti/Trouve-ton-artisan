@@ -7,7 +7,7 @@ function CarteArtisan(props) {
   return (
     <article className="carte-artisan position-relative d-flex align-items-center justify-content-between gap-3">
   <div className="carte-artisan-infos">
-    <h3 className="carte-artisan-nom">{artisan.nom_artisan}</h3>
+    <h2 className="carte-artisan-nom">{artisan.nom_artisan}</h2>
     <Etoiles note={artisan.note} />
     <p className="carte-artisan-info">{artisan.specialite.nom_specialite}</p>
     <p className="carte-artisan-info">{artisan.ville}</p>
