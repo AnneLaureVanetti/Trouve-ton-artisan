@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react"; // NOUVEAU
+import { useEffect, useState } from "react"; 
 import { Link, NavLink, useNavigate } from "react-router";
-import { getCategories } from "../services/api"; // NOUVEAU
+import { getCategories } from "../services/api";
 import logo from "../assets/logo.png";
 
 function Header() {
